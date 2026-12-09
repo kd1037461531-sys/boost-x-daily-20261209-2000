@@ -25,6 +25,10 @@ for (const post of posts) {
   if (typeof post !== "string" || !pattern.test(post)) {
     throw new Error("invalid post URL: " + post);
   }
+  const handle = post.split("/")[3];
+  if (handle !== account) {
+    throw new Error("post is not from the expected account: " + post);
+  }
 }
 
 if (new Set(posts).size !== posts.length) {
